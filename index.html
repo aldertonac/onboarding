@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Document Upload — Alderton Accountancy Ltd</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream:   #faf6ef;
+    --warm1:   #f2ebe0;
+    --warm2:   #e8dece;
+    --sienna:  #9c6b3c;
+    --sienna-l:#b8875a;
+    --ink:     #2b2318;
+    --mid:     #8c7b68;
+    --border:  #ddd0be;
+    --sage:    #5a7455;
+    --rust:    #b54a2e;
+    --white:   #ffffff;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Subtle grain texture overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.5;
+  }
+
+  /* ─── HEADER ─── */
+  header {
+    padding: 28px 40px 24px;
+    border-bottom: 1px solid var(--border);
+    background: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    z-index: 1;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .brand-monogram {
+    width: 42px; height: 42px;
+    background: var(--ink);
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    color: var(--cream);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    flex-shrink: 0;
+  }
+
+  .brand-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--ink);
+    letter-spacing: 0.01em;
+    line-height: 1.2;
+  }
+
+  .brand-tagline {
+    font-size: 0.7rem;
+    font-weight: 400;
+    color: var(--mid);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  .header-badge {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--mid);
+    border: 1px solid var(--border);
+    padding: 5px 12px;
+    border-radius: 20px;
+    background: var(--cream);
+  }
+
+  /* ─── HERO STRIP ─── */
+  .hero {
+    background: var(--ink);
+    padding: 40px 40px 36px;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    right: -60px; top: -60px;
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    border: 40px solid rgba(255,255,255,0.03);
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    right: 60px; bottom: -80px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    border: 30px solid rgba(255,255,255,0.02);
+  }
+
+  .hero-inner { max-width: 680px; margin: 0 auto; position: relative; z-index: 1; }
+
+  .hero-step {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--sienna-l);
+    margin-bottom: 10px;
+  }
+
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.8rem, 4vw, 2.4rem);
+    font-weight: 500;
+    color: var(--cream);
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+
+  .hero p {
+    font-size: 0.92rem;
+    color: rgba(250,246,239,0.65);
+    line-height: 1.7;
+    max-width: 520px;
+    font-weight: 300;
+  }
+
+  /* ─── PROGRESS STEPS ─── */
+  .progress {
+    background: var(--warm1);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .progress-inner {
+    max-width: 680px;
+    margin: 0 auto;
+    display: flex;
+    align-items: stretch;
+  }
+
+  .prog-step {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 0;
+    flex: 1;
+    position: relative;
+    opacity: 0.45;
+    transition: opacity 0.3s;
+  }
+
+  .prog-step.active { opacity: 1; }
+  .prog-step.done { opacity: 0.7; }
+
+  .prog-step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    right: 0; top: 50%;
+    transform: translateY(-50%);
+    width: 1px; height: 20px;
+    background: var(--border);
+  }
+
+  .prog-num {
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    background: var(--border);
+    color: var(--mid);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.72rem;
+    font-weight: 600;
+    flex-shrink: 0;
+    transition: all 0.3s;
+  }
+
+  .prog-step.active .prog-num {
+    background: var(--sienna);
+    color: white;
+  }
+
+  .prog-step.done .prog-num {
+    background: var(--sage);
+    color: white;
+    font-size: 0.8rem;
+  }
+
+  .prog-label {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+
+  /* ─── MAIN CONTENT ─── */
+  main {
+    flex: 1;
+    padding: 44px 40px 60px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .content { max-width: 680px; margin: 0 auto; }
+
+  /* ─── PANELS ─── */
+  .panel { display: none; }
+  .panel.active {
+    display: block;
+    animation: fadeUp 0.45s cubic-bezier(0.16,1,0.3,1);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── INFO BOX ─── */
+  .info-box {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--sienna);
+    border-radius: 8px;
+    padding: 16px 20px;
+    font-size: 0.87rem;
+    line-height: 1.65;
+    color: var(--mid);
+    margin-bottom: 28px;
+  }
+
+  .info-box strong { color: var(--ink); }
+
+  /* ─── FORM FIELDS ─── */
+  .field { margin-bottom: 20px; }
+
+  .field label {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 8px;
+  }
+
+  .field input, .field select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 7px;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.95rem;
+    color: var(--ink);
+    background: var(--white);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .field input:focus, .field select:focus {
+    border-color: var(--sienna);
+    box-shadow: 0 0 0 3px rgba(156,107,60,0.1);
+  }
+
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  /* ─── UPLOAD ZONES ─── */
+  .upload-section {
+    margin-bottom: 28px;
+  }
+
+  .upload-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .upload-label .req {
+    color: var(--sienna);
+    font-size: 0.65rem;
+    background: rgba(156,107,60,0.1);
+    padding: 2px 7px;
+    border-radius: 10px;
+    letter-spacing: 0.06em;
+    font-weight: 500;
+  }
+
+  .upload-label .opt {
+    color: var(--mid);
+    font-size: 0.65rem;
+    background: var(--warm1);
+    padding: 2px 7px;
+    border-radius: 10px;
+    letter-spacing: 0.06em;
+    font-weight: 400;
+  }
+
+  .upload-zone {
+    border: 2px dashed var(--border);
+    border-radius: 10px;
+    padding: 30px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.25s;
+    background: var(--white);
+    position: relative;
+  }
+
+  .upload-zone:hover, .upload-zone.dragover {
+    border-color: var(--sienna);
+    background: rgba(156,107,60,0.04);
+  }
+
+  .upload-zone.has-file {
+    border-color: var(--sage);
+    border-style: solid;
+    background: rgba(90,116,85,0.04);
+  }
+
+  .upload-zone input[type="file"] {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+    width: 100%;
+    height: 100%;
+  }
+
+  .upload-icon {
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+    display: block;
+    transition: transform 0.2s;
+  }
+
+  .upload-zone:hover .upload-icon { transform: translateY(-3px); }
+
+  .upload-title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+
+  .upload-sub {
+    font-size: 0.78rem;
+    color: var(--mid);
+    line-height: 1.5;
+  }
+
+  .upload-hint {
+    font-size: 0.72rem;
+    color: var(--border);
+    margin-top: 10px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  .file-chosen {
+    display: none;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    background: rgba(90,116,85,0.08);
+    border-radius: 6px;
+    margin-top: 10px;
+    font-size: 0.84rem;
+    color: var(--sage);
+    font-weight: 500;
+  }
+
+  .file-chosen.visible { display: flex; }
+
+  .file-remove {
+    margin-left: auto;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--mid);
+    font-size: 1rem;
+    padding: 0 4px;
+    line-height: 1;
+    transition: color 0.2s;
+  }
+
+  .file-remove:hover { color: var(--rust); }
+
+  /* ─── DIVIDER ─── */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 28px 0;
+  }
+
+  /* ─── DECLARATION ─── */
+  .declaration {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 16px 18px;
+    background: var(--warm1);
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    margin-bottom: 24px;
+    cursor: pointer;
+  }
+
+  .declaration input[type="checkbox"] {
+    width: 18px; height: 18px;
+    accent-color: var(--sienna);
+    flex-shrink: 0;
+    margin-top: 2px;
+    cursor: pointer;
+  }
+
+  .declaration-text {
+    font-size: 0.84rem;
+    line-height: 1.6;
+    color: var(--mid);
+  }
+
+  .declaration-text strong { color: var(--ink); }
+
+  /* ─── BUTTONS ─── */
+  .btn-row { display: flex; gap: 12px; justify-content: flex-end; }
+
+  .btn {
+    padding: 13px 32px;
+    border: none;
+    border-radius: 7px;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    letter-spacing: 0.04em;
+    transition: all 0.2s;
+  }
+
+  .btn-primary {
+    background: var(--ink);
+    color: var(--cream);
+  }
+
+  .btn-primary:hover {
+    background: #3d3020;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(43,35,24,0.2);
+  }
+
+  .btn-primary:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--mid);
+    border: 1.5px solid var(--border);
+  }
+
+  .btn-ghost:hover { border-color: var(--mid); color: var(--ink); }
+
+  /* ─── SUCCESS ─── */
+  .success-wrap {
+    text-align: center;
+    padding: 20px 0 10px;
+  }
+
+  .success-ring {
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    background: rgba(90,116,85,0.1);
+    border: 2px solid var(--sage);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2rem;
+    margin: 0 auto 24px;
+    animation: popIn 0.5s cubic-bezier(0.34,1.56,0.64,1);
+  }
+
+  @keyframes popIn {
+    from { transform: scale(0.5); opacity: 0; }
+    to   { transform: scale(1); opacity: 1; }
+  }
+
+  .success-wrap h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 12px;
+  }
+
+  .success-wrap p {
+    font-size: 0.92rem;
+    color: var(--mid);
+    line-height: 1.7;
+    max-width: 420px;
+    margin: 0 auto 28px;
+    font-weight: 300;
+  }
+
+  .success-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 24px;
+    text-align: left;
+    margin-bottom: 24px;
+  }
+
+  .success-card-title {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--sienna);
+    margin-bottom: 14px;
+  }
+
+  .success-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--warm1);
+    font-size: 0.87rem;
+  }
+
+  .success-row:last-child { border-bottom: none; }
+  .success-row-key { color: var(--mid); }
+  .success-row-val { font-weight: 600; color: var(--ink); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    padding: 18px 40px;
+    border-top: 1px solid var(--border);
+    background: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    z-index: 1;
+  }
+
+  .footer-left {
+    font-size: 0.75rem;
+    color: var(--mid);
+  }
+
+  .footer-secure {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.72rem;
+    color: var(--mid);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  .secure-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--sage);
+  }
+
+  /* ─── ERROR STATE ─── */
+  .field-error {
+    font-size: 0.75rem;
+    color: var(--rust);
+    margin-top: 5px;
+    display: none;
+  }
+
+  .field.error input, .field.error select {
+    border-color: var(--rust);
+  }
+
+  .field.error .field-error { display: block; }
+
+  /* ─── LOADING ─── */
+  .btn-loading {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .spinner {
+    width: 16px; height: 16px;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    display: none;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  @media (max-width: 560px) {
+    header, main, .progress, .hero { padding-left: 20px; padding-right: 20px; }
+    .field-row { grid-template-columns: 1fr; }
+    .btn-row { flex-direction: column-reverse; }
+    .btn { width: 100%; text-align: center; }
+    footer { flex-direction: column; gap: 8px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="brand">
+    <div class="brand-monogram">AA</div>
+    <div>
+      <div class="brand-name">Alderton Accountancy Ltd</div>
+      <div class="brand-tagline">Client Onboarding Portal</div>
+    </div>
+  </div>
+  <div class="header-badge">🔒 Secure Upload</div>
+</header>
+
+<!-- PROGRESS -->
+<div class="progress">
+  <div class="progress-inner">
+    <div class="prog-step active" id="prog1">
+      <div class="prog-num" id="pnum1">1</div>
+      <div class="prog-label">Your Details</div>
+    </div>
+    <div class="prog-step" id="prog2">
+      <div class="prog-num" id="pnum2">2</div>
+      <div class="prog-label">Upload Documents</div>
+    </div>
+    <div class="prog-step" id="prog3">
+      <div class="prog-num" id="pnum3">3</div>
+      <div class="prog-label">Submitted</div>
+    </div>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-step" id="heroStep">Step 1 of 2 — Personal Details</div>
+    <h1 id="heroTitle">Welcome. Let's get you started.</h1>
+    <p id="heroDesc">Please fill in your details below. This should only take a couple of minutes. Your information is handled securely and reviewed personally by our team.</p>
+  </div>
+</div>
+
+<!-- MAIN -->
+<main>
+  <div class="content">
+
+    <!-- ── STEP 1: DETAILS ── -->
+    <div class="panel active" id="step1">
+      <div class="info-box">
+        You received this link from our team after your initial call. Please complete both steps — your details and your documents — so we can review your application. <strong>Only fill in what applies to you.</strong>
+      </div>
+
+      <div class="field-row">
+        <div class="field" id="f_fname">
+          <label>First Name</label>
+          <input type="text" id="fname" placeholder="e.g. Sarah" autocomplete="given-name">
+          <div class="field-error">Please enter your first name</div>
+        </div>
+        <div class="field" id="f_lname">
+          <label>Last Name</label>
+          <input type="text" id="lname" placeholder="e.g. Mitchell" autocomplete="family-name">
+          <div class="field-error">Please enter your last name</div>
+        </div>
+      </div>
+
+      <div class="field" id="f_email">
+        <label>Email Address</label>
+        <input type="email" id="email" placeholder="you@example.com" autocomplete="email">
+        <div class="field-error">Please enter a valid email address</div>
+      </div>
+
+      <div class="field">
+        <label>Phone Number</label>
+        <input type="tel" id="phone" placeholder="+44 7700 000 000" autocomplete="tel">
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label>Date of Birth <span style="font-weight:300;text-transform:none;letter-spacing:0">(optional)</span></label>
+          <input type="date" id="dob">
+        </div>
+        <div class="field">
+          <label>Occupation <span style="font-weight:300;text-transform:none;letter-spacing:0">(optional)</span></label>
+          <input type="text" id="occupation" placeholder="e.g. Director">
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Company / Business Name <span style="font-weight:300;text-transform:none;letter-spacing:0">(optional)</span></label>
+        <input type="text" id="company" placeholder="e.g. Mitchell Consulting Ltd">
+      </div>
+
+      <div class="field" id="f_service">
+        <label>Nature of Enquiry</label>
+        <select id="service">
+          <option value="">— Please select —</option>
+          <option>Personal Tax Return</option>
+          <option>Business Accounting</option>
+          <option>Payroll Services</option>
+          <option>VAT Registration & Returns</option>
+          <option>Company Formation</option>
+          <option>General Consultation</option>
+          <option>Other</option>
+        </select>
+        <div class="field-error">Please select the nature of your enquiry</div>
+      </div>
+
+      <div class="field">
+        <label>How did you hear about us? <span style="font-weight:300;text-transform:none;letter-spacing:0">(optional)</span></label>
+        <select id="source">
+          <option value="">— Select if applicable —</option>
+          <option>Google / Search</option>
+          <option>Referral from a friend or colleague</option>
+          <option>Existing client referral</option>
+          <option>Social media</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <hr class="divider">
+
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="goStep2()">Continue to Document Upload →</button>
+      </div>
+    </div>
+
+    <!-- ── STEP 2: UPLOAD ── -->
+    <div class="panel" id="step2">
+
+      <div class="info-box">
+        Please upload your documents below. <strong>Accepted formats: PDF, JPG, PNG, DOCX.</strong> Maximum 10MB per file. Your files are uploaded securely and will only be seen by our team.
+      </div>
+
+      <!-- ID UPLOAD -->
+      <div class="upload-section">
+        <div class="upload-label">
+          Proof of Identity
+          <span class="req">Required</span>
+        </div>
+        <div class="upload-zone" id="zone_id" ondragover="handleDrag(event,'zone_id')" ondragleave="handleDragLeave('zone_id')" ondrop="handleDrop(event,'id_file','zone_id','file_id_chosen','file_id_name')">
+          <input type="file" id="id_file" accept=".pdf,.jpg,.jpeg,.png" onchange="fileSelected('id_file','zone_id','file_id_chosen','file_id_name')">
+          <span class="upload-icon">🪪</span>
+          <div class="upload-title">Upload ID Document</div>
+          <div class="upload-sub">Passport, driving licence, or national ID card</div>
+          <div class="upload-hint">PDF · JPG · PNG — Max 10MB</div>
+        </div>
+        <div class="file-chosen" id="file_id_chosen">
+          <span>✓</span>
+          <span id="file_id_name"></span>
+          <button class="file-remove" onclick="removeFile('id_file','zone_id','file_id_chosen')" title="Remove">✕</button>
+        </div>
+      </div>
+
+      <!-- BUSINESS DOCS UPLOAD -->
+      <div class="upload-section">
+        <div class="upload-label">
+          Business Documents
+          <span class="opt">Optional</span>
+        </div>
+        <div class="upload-zone" id="zone_biz" ondragover="handleDrag(event,'zone_biz')" ondragleave="handleDragLeave('zone_biz')" ondrop="handleDrop(event,'biz_file','zone_biz','file_biz_chosen','file_biz_name')">
+          <input type="file" id="biz_file" accept=".pdf,.jpg,.jpeg,.png,.docx" onchange="fileSelected('biz_file','zone_biz','file_biz_chosen','file_biz_name')">
+          <span class="upload-icon">📂</span>
+          <div class="upload-title">Upload Business Documents</div>
+          <div class="upload-sub">Registration certificate, contracts, or other relevant documents</div>
+          <div class="upload-hint">PDF · DOCX · JPG · PNG — Max 10MB</div>
+        </div>
+        <div class="file-chosen" id="file_biz_chosen">
+          <span>✓</span>
+          <span id="file_biz_name"></span>
+          <button class="file-remove" onclick="removeFile('biz_file','zone_biz','file_biz_chosen')" title="Remove">✕</button>
+        </div>
+      </div>
+
+      <hr class="divider">
+
+      <!-- DECLARATION -->
+      <label class="declaration" for="declare_check">
+        <input type="checkbox" id="declare_check" onchange="toggleSubmit()">
+        <div class="declaration-text">
+          I confirm that the information I have provided is <strong>accurate and complete</strong>, and that the documents I have uploaded are genuine. I understand that this information will be reviewed by <strong>Alderton Accountancy Ltd</strong> as part of the onboarding process.
+        </div>
+      </label>
+
+      <div class="btn-row">
+        <button class="btn btn-ghost" onclick="goBack()">← Back</button>
+        <button class="btn btn-primary" id="submitBtn" disabled onclick="submitForm()">
+          <span class="btn-loading">
+            <span class="spinner" id="submitSpinner"></span>
+            <span id="submitLabel">Submit Application</span>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ── STEP 3: SUCCESS ── -->
+    <div class="panel" id="step3">
+      <div class="success-wrap">
+        <div class="success-ring">✓</div>
+        <h2>Thank you, <span id="s_name"></span>.</h2>
+        <p>Your application has been successfully submitted. Our team will review your details and documents and be in touch with you shortly.</p>
+
+        <div class="success-card">
+          <div class="success-card-title">Submission Summary</div>
+          <div class="success-row">
+            <span class="success-row-key">Name</span>
+            <span class="success-row-val" id="s_fullname"></span>
+          </div>
+          <div class="success-row">
+            <span class="success-row-key">Email</span>
+            <span class="success-row-val" id="s_email"></span>
+          </div>
+          <div class="success-row">
+            <span class="success-row-key">Enquiry</span>
+            <span class="success-row-val" id="s_service"></span>
+          </div>
+          <div class="success-row">
+            <span class="success-row-key">ID Document</span>
+            <span class="success-row-val" id="s_id"></span>
+          </div>
+          <div class="success-row">
+            <span class="success-row-key">Business Docs</span>
+            <span class="success-row-val" id="s_biz"></span>
+          </div>
+          <div class="success-row">
+            <span class="success-row-key">Submitted</span>
+            <span class="success-row-val" id="s_time"></span>
+          </div>
+        </div>
+
+        <div class="info-box" style="text-align:left">
+          <strong>What happens next?</strong><br>
+          Jamil will personally review your application. If everything is in order, you will receive an email from us inviting you to book an appointment. This usually takes 1–2 working days.
+        </div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-left">© 2025 Alderton Accountancy Ltd · All rights reserved</div>
+  <div class="footer-secure">
+    <span class="secure-dot"></span>
+    Secure · Private · Microsoft 365
+  </div>
+</footer>
+
+<script>
+  const heroContent = {
+    1: {
+      step: 'Step 1 of 2 — Personal Details',
+      title: 'Welcome. Let\'s get you started.',
+      desc: 'Please fill in your details below. This should only take a couple of minutes. Your information is handled securely and reviewed personally by our team.'
+    },
+    2: {
+      step: 'Step 2 of 2 — Document Upload',
+      title: 'Please upload your documents.',
+      desc: 'Upload a copy of your ID and any relevant business documents. Accepted formats: PDF, JPG, PNG, DOCX. Maximum 10MB per file.'
+    },
+    3: {
+      step: 'Submitted — Thank you',
+      title: 'Application received.',
+      desc: 'We have everything we need for now. Jamil will be in touch shortly once your application has been reviewed.'
+    }
+  };
+
+  function setHero(n) {
+    const h = heroContent[n];
+    document.getElementById('heroStep').textContent  = h.step;
+    document.getElementById('heroTitle').textContent = h.title;
+    document.getElementById('heroDesc').textContent  = h.desc;
+  }
+
+  function setProgress(active) {
+    for (let i = 1; i <= 3; i++) {
+      const step = document.getElementById('prog' + i);
+      const num  = document.getElementById('pnum' + i);
+      step.className = 'prog-step';
+      if (i < active)       { step.classList.add('done'); num.textContent = '✓'; }
+      else if (i === active) { step.classList.add('active'); num.textContent = i; }
+      else                  { num.textContent = i; }
+    }
+  }
+
+  function showPanel(id) {
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function val(id) { return document.getElementById(id)?.value?.trim() || ''; }
+
+  function setError(fieldId, show) {
+    const el = document.getElementById(fieldId);
+    if (!el) return;
+    el.classList.toggle('error', show);
+  }
+
+  function goStep2() {
+    let valid = true;
+    if (!val('fname')) { setError('f_fname', true); valid = false; } else setError('f_fname', false);
+    if (!val('lname')) { setError('f_lname', true); valid = false; } else setError('f_lname', false);
+    const emailVal = val('email');
+    if (!emailVal || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) { setError('f_email', true); valid = false; } else setError('f_email', false);
+    if (!val('service')) { setError('f_service', true); valid = false; } else setError('f_service', false);
+    if (!valid) return;
+    setProgress(2); setHero(2); showPanel('step2');
+  }
+
+  function goBack() {
+    setProgress(1); setHero(1); showPanel('step1');
+  }
+
+  function toggleSubmit() {
+    const checked = document.getElementById('declare_check').checked;
+    document.getElementById('submitBtn').disabled = !checked;
+  }
+
+  function fileSelected(inputId, zoneId, chosenId, nameId) {
+    const input = document.getElementById(inputId);
+    const file = input.files[0];
+    if (!file) return;
+    document.getElementById(zoneId).classList.add('has-file');
+    document.getElementById(nameId).textContent = file.name;
+    document.getElementById(chosenId).classList.add('visible');
+  }
+
+  function removeFile(inputId, zoneId, chosenId) {
+    document.getElementById(inputId).value = '';
+    document.getElementById(zoneId).classList.remove('has-file');
+    document.getElementById(chosenId).classList.remove('visible');
+  }
+
+  function handleDrag(e, zoneId) {
+    e.preventDefault();
+    document.getElementById(zoneId).classList.add('dragover');
+  }
+
+  function handleDragLeave(zoneId) {
+    document.getElementById(zoneId).classList.remove('dragover');
+  }
+
+  function handleDrop(e, inputId, zoneId, chosenId, nameId) {
+    e.preventDefault();
+    document.getElementById(zoneId).classList.remove('dragover');
+    const file = e.dataTransfer.files[0];
+    if (!file) return;
+    const input = document.getElementById(inputId);
+    const dt = new DataTransfer();
+    dt.items.add(file);
+    input.files = dt.files;
+    fileSelected(inputId, zoneId, chosenId, nameId);
+  }
+
+  function submitForm() {
+    const idFile = document.getElementById('id_file').files[0];
+    if (!idFile) {
+      alert('Please upload your ID document before submitting.');
+      return;
+    }
+
+    // Show loading
+    const btn = document.getElementById('submitBtn');
+    btn.disabled = true;
+    document.getElementById('submitSpinner').style.display = 'block';
+    document.getElementById('submitLabel').textContent = 'Submitting…';
+
+    // Simulate submission (replace with your Power Automate HTTP trigger URL)
+    setTimeout(() => {
+      const fname = val('fname'), lname = val('lname');
+      const bizFile = document.getElementById('biz_file').files[0];
+      const now = new Date();
+
+      document.getElementById('s_name').textContent     = fname;
+      document.getElementById('s_fullname').textContent = `${fname} ${lname}`;
+      document.getElementById('s_email').textContent    = val('email');
+      document.getElementById('s_service').textContent  = val('service');
+      document.getElementById('s_id').textContent       = idFile ? idFile.name : '—';
+      document.getElementById('s_biz').textContent      = bizFile ? bizFile.name : 'Not provided';
+      document.getElementById('s_time').textContent     = now.toLocaleString('en-GB', { dateStyle:'medium', timeStyle:'short' });
+
+      setProgress(3); setHero(3); showPanel('step3');
+    }, 1800);
+  }
+</script>
+</body>
+</html>
